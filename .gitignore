@@ -5,3 +5,4 @@ portable/
 .vite/
 *.log
 .env*
+/public/Ashutosh-Decorations-Catalogue.pdf

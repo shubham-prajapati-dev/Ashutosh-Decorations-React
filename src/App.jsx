@@ -3,6 +3,7 @@ import { Symbols } from './Icons.jsx'
 import { Navigation, Footer } from './Navigation.jsx'
 import { Hero, About, Questions } from './Sections.jsx'
 import { photo, services } from './content.js'
+import Catalogue from './Catalogue.jsx'
 import Gallery from './Gallery.jsx'
 import Booking from './Booking.jsx'
 
@@ -40,6 +41,7 @@ export default function App() {
         <Hero />
         <About />
         <Services onSelect={setSelection} />
+        <Catalogue />
         <Gallery onSelect={setSelection} />
         <Booking selection={selection} onChange={setSelection} />
         <Questions />

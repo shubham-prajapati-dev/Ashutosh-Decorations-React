@@ -38,7 +38,7 @@ export function Navigation() {
       <a className="skip" href="#main">Skip to content</a>
       <div className="ribbon">
         <svg aria-hidden="true"><use href="#sprig" /></svg>
-        <span>Have a date in mind? <a href="#booking">Check availability</a></span>
+        <span><a href="#catalogue">Décor catalogue</a> · <a href="#booking">Check availability</a></span>
         <svg aria-hidden="true"><use href="#sprig" /></svg>
       </div>
       <header className="header" ref={header}>
@@ -70,6 +70,7 @@ export function Footer() {
       <Brand />
       <nav aria-label="Footer">
         <a href="#services">Services</a>
+        <a href="#catalogue">Catalogue</a>
         <a href="#gallery">Gallery</a>
         <a href="#booking">Booking</a>
         <a href="#faq">FAQs</a>

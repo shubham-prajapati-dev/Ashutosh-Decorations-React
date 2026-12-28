@@ -27,6 +27,17 @@ test('The real React tree renders an accessible gallery, navigation and enquiry 
     }
     assert.equal((page.match(/aria-pressed=/g) || []).length, 7)
     assert.equal((page.match(/type="submit"/g) || []).length, 2)
+    assert.ok(ids.includes('catalogue'))
+    assert.equal((page.match(/href="#catalogue"/g) || []).length, 2)
+    const catalogueLinks = page.match(/<a [^>]*href="\.\/Ashutosh-Decorations-Catalogue\.pdf"[^>]*>/g) || []
+    assert.equal(catalogueLinks.length, 3)
+    assert.equal(catalogueLinks.filter(link => link.includes('target="_blank"')).length, 2)
+    assert.ok(catalogueLinks.some(link => link.includes('download="Ashutosh-Decorations-Catalogue.pdf"')))
+    for (const number of [1, 5, 10]) {
+      const preview = './assets/catalogue-' + number + '.webp'
+      assert.ok(page.includes('src="' + preview + '"'))
+      assert.ok((await readFile('public/' + preview)).length > 0)
+    }
     for (const link of ['tel:+919140085637','https://wa.me/919140085637','mailto:ashutoshdecorations@gmail.com']) {
       assert.ok(page.includes('href="' + link + '"'))
     }

@@ -30,3 +30,9 @@ Open the Local URL printed by Vite.
 
 Visitors can call +91 91400 85637 or prepare a message for WhatsApp or ashutoshdecorations@gmail.com. They review and send it in their own app. The website does not store form submissions or automatically reserve an event date.
 
+## Décor catalogue
+
+The catalogue section links to one 15-page PDF. Vite assembles it from the two binary files in `catalogue/` before serving the site or building `dist/`. No extra setup is needed. The original PDF is only fetched when a visitor opens or downloads it. The standalone HTML export embeds it for offline use.
+
+To replace the catalogue, split the new PDF into two consecutive binary parts, update the expected SHA-256 in `scripts/catalogue.mjs`, and refresh the three preview images in `public/assets/`. Update the page count and file size in `src/Catalogue.jsx`.
+
