@@ -1,0 +1,7 @@
+.sites-checkout/
+node_modules/
+dist/
+portable/
+.vite/
+*.log
+.env*
